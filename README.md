@@ -1,2 +1,2 @@
 # dark-factory-dossier
-Dark Factory Hackathon — AI Agent-Built dossier Security Service
+Dark Factory Hackathon — AI-agent-built company research service

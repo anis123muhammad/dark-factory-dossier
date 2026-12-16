@@ -1,2 +1,2 @@
-# dark-factory-exposure
-Dark Factory Hackathon — AI Agent-Built Exposure Security Service
+# dark-factory-dossier
+Dark Factory Hackathon — AI Agent-Built dossier Security Service

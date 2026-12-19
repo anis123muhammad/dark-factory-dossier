@@ -6,9 +6,11 @@
 
 - Harness: Claude Code
 
-- Model: `opus`
+- Model: `claude-opus-5-5`
 
 - Reasoning effort: high
+
+- Verification note: The model ID was reported by this agent's own system prompt; it was not independently exposed by the CLI.
 
 - Agent handle: `akanaskhalid5/dossier-builder`
 

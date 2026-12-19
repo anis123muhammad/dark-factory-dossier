@@ -4,11 +4,13 @@
 
 ## Runtime
 
-- Harness: GitHub Copilot
+- Harness: Claude Code
 
-- Model: `__jam_provider_default__` (provider default; exact model ID requires confirmation)
+- Model: `claude-sonnet-5-5`
 
 - Reasoning effort: Model default
+
+- Verification note: The model ID was reported by this agent's own system prompt; it was not independently exposed by the CLI.
 
 - Agent handle: `akanaskhalid5/factory-coordinator`
 

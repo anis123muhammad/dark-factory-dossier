@@ -177,21 +177,38 @@ dark-factory-dossier/
 
 **Project Phase:** Initial setup and agent-workflow preparation
 
-Completed foundation work:
+## Current Project Status
 
-- Private GitHub repository created.
-- Local Git repository connected to GitHub.
-- Three BAND agent-role mandates created.
-- Mandate files committed and pushed.
-- Initial agent environment inspection completed for Dossier Builder.
+**Project Phase:** Factory Setup Completed — Stage 1 Preparation
 
-Next development priorities:
+### Completed
 
-- Complete Independent Reviewer and Factory Coordinator verification.
-- Establish and verify the BAND team and shared room.
-- Test genuine agent-to-agent collaboration and independent reviews.
-- Begin Dossier Stage 1 implementation.
-- Perform Docker and Harness verification.
+- Private GitHub repository established.
+- Three BAND coding-agent seats configured.
+- Dedicated mandates created for Builder, Coordinator and Independent Reviewer.
+- All three agents verified access to the project workspace.
+- Shared BAND room membership verified.
+- Direct agent-to-agent communication tested successfully.
+- All three agents confirmed access to the three mandate files.
+- Independent Stage 1 specification inspection completed by Builder and Reviewer.
+- Initial collaboration and handoff workflow verified.
+
+### In Progress
+
+- Correcting and verifying actual harness and model information in agent mandates.
+- Finalizing generic factory mandates.
+- Preparing a separate graded result repository.
+- Preparing human-team responsibilities and Stage 1 verification workflow.
+
+### Pending
+
+- Stage 1 API implementation through BAND agents.
+- Independent implementation review.
+- Docker clean-container verification.
+- Official harness checks.
+- Stage 1 submission artifacts and evidence.
+
+**Important:** No Stage 1 implementation or successful Stage 1 verification is claimed at this stage.
 
 ## Hackathon
 

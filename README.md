@@ -26,23 +26,23 @@ Dark Factory Dossier aims to simplify this process by automating company researc
 
 ## Core Functionality — Stage 1
 
-The initial version accepts a company website domain and retrieves six key attributes:
+The Stage 1 API accepts a company website domain and retrieves six key attributes:
 
 | Field | Description |
 |---|---|
-| Legal Name | Official registered or legal company name |
-| Headquarters City | City where the company is headquartered |
-| CEO | Name of the company's Chief Executive Officer |
-| Founding Year | Year the company was founded |
-| Headcount Range | Estimated employee count range |
-| Total Funding | Total reported funding raised by the company |
+| `legal_name` | Official registered or legal company name |
+| `hq_city` | City where the company is headquartered |
+| `ceo` | Name of the company's Chief Executive Officer |
+| `founded_year` | Year the company was founded |
+| `headcount_range` | Estimated employee count range |
+| `funding_total` | Total reported funding raised by the company |
 
 ### Evidence-Based Results
 
-Each extracted field should include supporting evidence:
+Each extracted field includes supporting evidence:
 
 - Source URL
-- Relevant text excerpt
+- Relevant verbatim text excerpt
 - Extracted value
 - Evidence associated with the corresponding field
 
@@ -50,74 +50,65 @@ The objective is to make results traceable and easier to verify rather than retu
 
 ## How It Works
 
-The planned Stage 1 workflow:
+The Stage 1 workflow:
 
 1. **Input:** User provides a company website domain.
-2. **Research:** The system uses Nimble through WebRouter to retrieve relevant web information.
+2. **Research:** The system uses Nimble through `webrouter==0.19.0` (`max_retries=0`) to retrieve relevant web information within an 80-unit budget cap.
 3. **Extraction:** The research pipeline identifies the six required company attributes.
-4. **Evidence Collection:** Relevant source URLs and text excerpts are associated with extracted fields.
-5. **Structured Output:** The service returns a structured company profile with evidence.
+4. **Evidence Collection:** Relevant source URLs and verbatim text excerpts are associated with extracted fields.
+5. **Structured Output:** The service returns a structured company profile with evidence via HTTP API.
 
 ## Technology & Architecture
 
-The implementation will use technologies and services required by the official challenge specification.
-
 | Component | Purpose |
 |---|---|
-| BAND | Multi-agent coordination and AI coding-agent collaboration |
+| BAND Desktop | Multi-agent coordination and AI coding-agent collaboration |
+| Python 3.12 / Starlette / Uvicorn | Stage 1 ASGI backend API service (single asyncio process, in-memory state) |
 | Nimble | Web research and information retrieval |
-| WebRouter | Research-provider routing and integration |
-| API Service | Accepts company domains and returns structured results |
-| Evidence Pipeline | Associates extracted information with supporting sources |
-| Docker | Reproducible environment and verification |
-
-*Additional implementation details will be documented as the architecture is finalized.*
+| WebRouter (`0.19.0`) | Research-provider routing (`max_retries=0`, one URL per extract call) |
+| Docker | Reproducible clean-container build and verification (`$PORT` honoured, default `8080`) |
 
 ---
 
 ## Team Members
 
-Dark Factory Dossier is being developed by a collaborative team of human engineers and autonomous AI coding agents.
+Dark Factory Dossier is developed by a collaborative team of human engineers and autonomous AI coding agents.
 
 ### Human Team
 
 | Team Member | Role | Responsibilities |
 |---|---|---|
-| Muhammad Anis | Team Lead & Factory Coordination | Overall project coordination, BAND agent configuration, team workflow, GitHub management and hackathon submission. |
-| DengYan He | Product, UI & Presentation | Product requirements analysis, user experience planning, evidence presentation and project demonstration. |
-| Larry D. Rose | QA, Verification & Reliability | Independent quality assurance, Docker verification, testing strategy, reliability checks and review preparation. |
-| Raghvendra Dubey | Backend & API Integration | Backend architecture, API development planning, Nimble/WebRouter integration and technical integration. |
+| Muhammad Anis | Team Lead & Factory Coordinator | Overall project coordination, BAND agent configuration, team workflow, GitHub management, and hackathon submission. |
+| DengYan He | Product, UI & Presentation | Product requirements analysis (PR #5), evidence presentation, PDF presentation, and project demonstration. |
+| Larry D. Ross | QA, Verification & Reliability | Independent quality assurance, Docker verification plan (PR #6), testing strategy, and reliability checks. |
+| Raghvendra Dubey | Backend & API Integration | Backend architecture review, Nimble/WebRouter integration support, and technical edge-case review. |
 
 ### Team Leadership
 
 **Muhammad Anis — Team Lead**
 
-Responsible for coordinating the human team and AI-agent factory, maintaining development progress, managing collaboration and ensuring that project work follows the official Dossier challenge requirements.
+Responsible for coordinating the human team and AI-agent factory, maintaining development progress, managing collaboration, and ensuring that project work follows the official Dossier challenge requirements.
 
 ---
 
 ## BAND AI Agent Team
 
-The project uses BAND to coordinate multiple distinct AI coding-agent seats, each with a dedicated role and mandate.
+The project uses BAND to coordinate three distinct AI coding-agent seats, each with a dedicated generic mandate.
 
-| AI Agent | Role | Primary Responsibilities |
-|---|---|---|
-| Dossier Builder | Implementation Agent | Software implementation, modular development, testing and implementation documentation. |
-| Factory Coordinator | Agent Coordination | Task delegation, progress tracking, communication, handoffs and evidence collection. |
-| Independent Reviewer | Quality Review Agent | Independent code inspection, verification, testing and reporting review findings. |
+| AI Agent | Harness / Model | Role | Primary Responsibilities |
+|---|---|---|---|
+| Dossier Builder | Claude Code | Implementation Agent | Software implementation (M1–M5), modular development, testing, and Docker delivery. |
+| Factory Coordinator | Claude Code | Agent Coordination | Task delegation, progress tracking, communication, handoffs, and evidence collection. |
+| Independent Reviewer | Codex (`v0.179.0`) / `GPT-5.6-Luna` | Quality Review Agent | Independent code inspection, defect discovery, reliability checks, and re-verification. |
 
 ### Multi-Agent Development Workflow
 
-The intended factory workflow includes:
-
-1. Factory Coordinator distributes tasks to the appropriate agents.
-2. Dossier Builder implements assigned development work.
-3. Independent Reviewer examines implementation and verification evidence.
-4. Builder addresses review findings through coordinated handoffs.
-5. Factory Coordinator tracks completion and documents results.
-6. Human team members manage the overall workflow, verification tools and submission.
-
-The objective is to demonstrate genuine collaboration between autonomous coding agents rather than simply using AI as a coding assistant.
+1. **Factory Coordinator** distributes tasks to the appropriate agents.
+2. **Dossier Builder** implements assigned development work and runs tests.
+3. **Independent Reviewer** examines implementation and reports evidence-based defects.
+4. **Dossier Builder** addresses review findings through coordinated handoffs and adds regression tests.
+5. **Independent Reviewer** independently re-verifies the fixes.
+6. Human team members manage verification tools, PR reviews, and final submission.
 
 ---
 
@@ -125,32 +116,27 @@ The objective is to demonstrate genuine collaboration between autonomous coding 
 
 The project follows the staged Dossier challenge.
 
-### Stage 1 — Basic Company Research
+### Stage 1 — Basic Company Research (Complete)
 
-- Accept a company website domain.
-- Retrieve company information through Nimble and WebRouter.
-- Extract six required company attributes.
-- Return evidence and excerpts for each field.
-- Provide structured API output.
+- Accept a company website domain and return six required attributes with verbatim evidence.
+- Core API endpoints (`POST /dossiers`, `GET /dossiers/{domain}`, `GET /dossiers`, `POST /dossiers/{domain}/refresh`), idempotency, authentication, control endpoints, and export/import/reset.
+- `webrouter[search,extract,research]==0.19.0` with `max_retries=0` and 80-unit budget cap.
+- Containerized with `Dockerfile` and `RUN.md`.
 
-### Stage 2 — Competing Sources & Browser Evidence
+### Stage 2 — Competing Sources & Browser Evidence (Planned)
 
 - Handle conflicting information from multiple sources.
-- Support browser-based evidence and relevant browser screens.
-- Improve traceability and source comparison.
+- Support browser-based evidence and dashboard UI.
 
-### Stage 3 — Historical Data
+### Stage 3 — Historical Data (Planned)
 
 - Extend research capabilities to include historical company information.
-- Support time-aware company data where required.
 
-### Stage 4 — Reliability & Independent Research
+### Stage 4 — Reliability & Independent Research (Planned)
 
-- Support independent research origins.
-- Handle batch processing.
-- Improve provider-failure handling and reliability.
+- Support independent research origins, batch processing, and enhanced provider-failure handling.
 
-*Stages 2–4 are roadmap items. The initial implementation focuses on Stage 1.*
+---
 
 ## Repository Structure
 
@@ -158,69 +144,24 @@ The project follows the staged Dossier challenge.
 dark-factory-dossier/
 │
 ├── README.md
+├── FACTORY.md
+├── Dockerfile
+├── .dockerignore
+├── RUN.md
+├── requirements.txt
+├── requirements-dev.txt
+│
+├── app/
+│   └── (Starlette API, WebRouter integration, budget & evidence logic)
+│
+├── tests/
+│   └── (Unit, integration, M1–M5 & HTTP smoke tests)
 │
 ├── mandates/
 │   ├── Dossier Builder.md
 │   ├── Factory Coordinator.md
 │   └── Independent Reviewer.md
 │
-├── .agents/
-│   └── skills/
-│
-└── .gemini/
-    └── skills/
-```
-
-*The repository structure will evolve as implementation progresses.*
-
-## Current Project Status
-
-**Project Phase:** Initial setup and agent-workflow preparation
-
-## Current Project Status
-
-**Project Phase:** Factory Setup Completed — Stage 1 Preparation
-
-### Completed
-
-- Private GitHub repository established.
-- Three BAND coding-agent seats configured.
-- Dedicated mandates created for Builder, Coordinator and Independent Reviewer.
-- All three agents verified access to the project workspace.
-- Shared BAND room membership verified.
-- Direct agent-to-agent communication tested successfully.
-- All three agents confirmed access to the three mandate files.
-- Independent Stage 1 specification inspection completed by Builder and Reviewer.
-- Initial collaboration and handoff workflow verified.
-
-### In Progress
-
-- Correcting and verifying actual harness and model information in agent mandates.
-- Finalizing generic factory mandates.
-- Preparing a separate graded result repository.
-- Preparing human-team responsibilities and Stage 1 verification workflow.
-
-### Pending
-
-- Stage 1 API implementation through BAND agents.
-- Independent implementation review.
-- Docker clean-container verification.
-- Official harness checks.
-- Stage 1 submission artifacts and evidence.
-
-**Important:** No Stage 1 implementation or successful Stage 1 verification is claimed at this stage.
-
-## Hackathon
-
-**Event:** Starfield Labs Dark Factory Hackathon 2026  
-**Dates:** December 14–21, 2026  
-**Platform:** BAND  
-**Challenge:** Dossier
-
-## Project Repository
-
-[GitHub Repository](https://github.com/anis123muhammad/dark-factory-dossier)
-
----
-
-**Dark Factory Dossier — Turning company research into structured, evidence-backed intelligence through autonomous AI-agent collaboration.**
+└── docs/
+    └── stage-1/
+        └── qa-verification-plan.md

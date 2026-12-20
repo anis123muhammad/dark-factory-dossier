@@ -3,7 +3,7 @@
 Build and start the service (one command, no other setup):
 
 ```sh
-docker build -t dossier . && docker run --rm -p 8080:8080 -e PORT=8080 -e NIMBLE_API_KEY="$NIMBLE_API_KEY" -e NIMBLE_BASE_URL="$NIMBLE_BASE_URL" dossier
+docker build -t dossier . && docker run --rm -p 8080:8080 -e PORT=8080 -e NIMBLE_API_KEY -e NIMBLE_BASE_URL dossier
 ```
 
 Then `GET http://localhost:8080/health` answers `200 {"status": "ok"}`.

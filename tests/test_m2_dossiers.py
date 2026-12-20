@@ -298,3 +298,24 @@ def test_reset_fences_running_build(api: Api) -> None:
     t = api.token()
     err(api.client.get("/dossiers/acme.test", headers=api.headers(t)), 404, "not_found")
     assert api.client.get("/dossiers", headers=api.headers(t)).json()["dossiers"] == []
+
+
+def test_path_domain_with_slash_or_scheme_is_422(api: Api) -> None:
+    t = api.token()
+    for p in ("https://acme.test", "acme.test/x", "a/b/c"):
+        r = api.client.get(f"/dossiers/{p}", headers=api.headers(t))
+        assert r.status_code == 422, (p, r.status_code)
+
+
+def test_unexpected_exception_is_never_5xx(api: Api, monkeypatch) -> None:
+    t = api.token()
+    svc = api.client.app.state.service
+
+    def boom(*a, **k):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(svc, "list_dossiers", boom)
+    from starlette.testclient import TestClient
+    c = TestClient(api.client.app, raise_server_exceptions=False)
+    r = c.get("/dossiers", headers=api.headers(t))
+    assert r.status_code < 500, r.status_code

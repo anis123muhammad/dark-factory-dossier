@@ -99,7 +99,7 @@ def create_app(engine: BuildEngine | None = None, *, live_mode: bool | None = No
 
     async def unexpected(request: Request, exc: Exception) -> Response:
         log.exception("unhandled error")
-        return error_response(ApiError(500, "internal_error", "internal error"))
+        return error_response(ApiError(400, "bad_request", "request could not be processed"))
 
     routes = [
         Route("/health", health, methods=["GET"]),
@@ -111,8 +111,8 @@ def create_app(engine: BuildEngine | None = None, *, live_mode: bool | None = No
         Route("/auth/login", login, methods=["POST"]),
         Route("/dossiers", create_dossier, methods=["POST"]),
         Route("/dossiers", list_dossiers, methods=["GET"]),
-        Route("/dossiers/{domain}", get_dossier, methods=["GET"]),
-        Route("/dossiers/{domain}/refresh", refresh_dossier, methods=["POST"]),
+        Route("/dossiers/{domain:path}", get_dossier, methods=["GET"]),
+        Route("/dossiers/{domain:path}/refresh", refresh_dossier, methods=["POST"]),
     ]
     app = Starlette(
         routes=routes,

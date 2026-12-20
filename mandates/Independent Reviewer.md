@@ -4,7 +4,7 @@
 
 ## Runtime
 
-- Harness: Harness: Codex (v0.179.0)
+- Harness: Codex (v0.179.0)
 
 - Model: `GPT-5.6-Luna`
 

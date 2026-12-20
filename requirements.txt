@@ -1,0 +1,6 @@
+# Runtime dependencies (installed in the Docker image).
+# WebRouter is pinned exactly (owner decision; spec §2 requires >=0.12.0). The spec's install
+# command names the search/extract/research extras, so they are kept.
+webrouter[search,extract,research]==0.19.0
+starlette==0.47.2
+uvicorn==0.35.0

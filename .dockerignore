@@ -1,0 +1,13 @@
+.git
+.agents
+.gemini
+.band
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+mandates
+stage1-review
+*.md
+!RUN.md

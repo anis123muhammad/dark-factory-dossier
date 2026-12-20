@@ -4,9 +4,9 @@
 
 ## Runtime
 
-- Harness: Antigravity ACP
+- Harness: Harness: Codex (v0.179.0)
 
-- Model: `gemini-4-hydrogen`
+- Model: `GPT-5.6-Luna`
 
 - Agent handle: `akanaskhalid5/independent-reviewer`
 

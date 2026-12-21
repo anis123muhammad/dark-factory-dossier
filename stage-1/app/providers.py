@@ -150,6 +150,8 @@ class WebRouterGateway:
         self._router: Any = None
 
     def _client(self) -> Any:
+        if "NIMBLE_BASE_URL" in os.environ and not os.environ["NIMBLE_BASE_URL"].strip():
+            raise RuntimeError("NIMBLE_BASE_URL is set but empty or whitespace")
         if self._router is None:
             from web_router import AsyncWebRouter
 

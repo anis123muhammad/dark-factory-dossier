@@ -129,3 +129,18 @@ def test_budget_ledger() -> None:
 def test_classify_conservative_default() -> None:
     assert classify(RuntimeError("boom")) is Outcome.UNKNOWN
     assert Outcome.UNKNOWN.charged and not Outcome.REFUSED.charged and not Outcome.NOT_SENT.charged
+
+
+def test_empty_nimble_base_url_fails_closed(monkeypatch):
+    from app.config import nimble_live_mode
+    from app.providers import WebRouterGateway
+
+    for value in ("", "   "):
+        monkeypatch.setenv("NIMBLE_BASE_URL", value)
+        assert nimble_live_mode() is False
+        gateway = WebRouterGateway(live_mode=False)
+        try:
+            gateway._client()
+            assert False, "Expected empty NIMBLE_BASE_URL to fail closed"
+        except RuntimeError as exc:
+            assert "NIMBLE_BASE_URL" in str(exc)

@@ -15,8 +15,10 @@ def port() -> int:
 
 def nimble_live_mode() -> bool:
     """Spec §8: live providers are `NIMBLE_BASE_URL` unset, or its host `sdk.nimbleway.com`."""
-    base = (os.environ.get("NIMBLE_BASE_URL") or "").strip()
-    if not base:
+    if "NIMBLE_BASE_URL" not in os.environ:
         return True
+    base = os.environ["NIMBLE_BASE_URL"].strip()
+    if not base:
+        return False
     host = urlparse(base if "://" in base else f"//{base}").hostname or ""
     return host.lower() == LIVE_NIMBLE_HOST
